@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A demo static site deployed with GitHub Pages and GitHub Actions." />
+    <title>Hello World — GitHub Pages Demo</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav">
+            <span class="logo">◆ Demo</span>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">Deployed with GitHub Actions</p>
+                <h1 class="hero-title">Hello World</h1>
+                <p class="hero-subtitle">
+                    A modern, responsive static website automatically built and
+                    deployed to GitHub Pages on every push to <code>main</code>.
+                </p>
+                <button id="cta" class="btn">Say Hello</button>
+                <p id="greeting" class="greeting" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <section id="about" class="features">
+            <div class="feature-grid">
+                <article class="card">
+                    <h2>Fast</h2>
+                    <p>Static files served straight from GitHub's global CDN.</p>
+                </article>
+                <article class="card">
+                    <h2>Automated</h2>
+                    <p>A GitHub Actions workflow handles every deployment for you.</p>
+                </article>
+                <article class="card">
+                    <h2>Responsive</h2>
+                    <p>Looks great on phones, tablets, and desktops alike.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="contact" class="contact">
+            <h2>Get in touch</h2>
+            <p>This is a template — replace this section with your own content.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; <span id="year"></span> GitHub Pages Demo. Built with HTML, CSS &amp; a little JS.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

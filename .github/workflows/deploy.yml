@@ -1,0 +1,52 @@
+name: Deploy static site to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+# Permissions the workflow needs
+permissions:
+  contents: read      # Read the repository code.
+  pages: write        # Publish to GitHub Pages.
+  id-token: write     # Authenticate the deployment via OIDC.
+
+# Concurrency control
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  # Build job: package the site as a Pages artifact
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      # Upload the site files as a Pages artifact.
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+  # Deploy job: publish the artifact to GitHub Pages 
+  deploy:
+    # Wait for the build job to finish before deploying.
+    needs: build
+    runs-on: ubuntu-latest
+
+    # Tell GitHub this job deploys to the "github-pages" environment
+    # and expose the live URL in the deployment summary.
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      # Deploy the previously uploaded artifact to Pages.
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
